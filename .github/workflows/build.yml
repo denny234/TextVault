@@ -40,6 +40,13 @@ jobs:
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
  
 
+      - name: Extract project
+        run: |
+          mkdir -p work
+          unzip -q TextVault_GitHub_Actions.zip -d work
+          echo "Isi folder project:"
+          find work -maxdepth 3 -type f | head -50
+
       
       - name: Build APK
         run: |

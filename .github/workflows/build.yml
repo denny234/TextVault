@@ -60,6 +60,7 @@ jobs:
           fi
 
           echo "Project ditemukan di: $PROJECT_DIR"
+          sed -i 's/singleLine = true/isSingleLine = true/g' "$PROJECT_DIR/app/src/main/java/id/textvault/app/MainActivity.kt"
           gradle --no-daemon -p "$PROJECT_DIR" assembleDebug
 
           APK_PATH="$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk"
